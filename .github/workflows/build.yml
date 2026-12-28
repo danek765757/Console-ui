@@ -30,9 +30,12 @@ jobs:
         run: |
           python3 -m pip install --user "Cython==0.29.36" buildozer
       
-      - name: Accept Android licenses
+            - name: Prepare Android SDK
         run: |
-          yes | "$HOME/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager" --licenses || true
+          SDK="$HOME/.buildozer/android/platform/android-sdk"
+          mkdir -p "$SDK/tools/bin"
+          ln -sfn "$SDK/cmdline-tools/latest/bin/sdkmanager" "$SDK/tools/bin/sdkmanager"
+          yes | "$SDK/tools/bin/sdkmanager" --licenses || true
 
       - name: Build APK
         run: |
