@@ -28,7 +28,7 @@ jobs:
 
       - name: Install Buildozer
         run: |
-          pip3 install --user "Cython==0.29.36" buildozer --break-system-packages
+          python3 -m pip install --user "Cython==0.29.36" buildozer
 
       - name: Build APK
         run: |
